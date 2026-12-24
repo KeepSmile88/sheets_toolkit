@@ -87,11 +87,15 @@ sheets_toolkit/
 ## 📦 安装与运行 (Installation & Usage)
 
 ### 1. 安装依赖
-确保已安装 Python 3.9+。
+确保已安装 Python 3.10+。
 ```bash
 pip install -r requirements.txt
 ```
-*(如果缺失某些包，可手动安装：`pip install PySide6 google-api-python-client google-auth-httplib2 google-auth-oauthlib apscheduler`)*
+`requirements.txt` 是带哈希校验的锁定文件，请勿手动编辑。如需调整依赖，修改 `requirements.in` 后用 [uv](https://docs.astral.sh/uv/) 重新生成：
+```bash
+uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes -o requirements.txt
+uv pip compile requirements-build.in --universal --python-version 3.11 --generate-hashes -o requirements-build.txt
+```
 
 ### 2. 配置 Google API
 1. 前往 [Google Cloud Console](https://console.cloud.google.com/)

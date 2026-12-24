@@ -13,6 +13,7 @@ from PySide6.QtGui import QAction
 
 from services.spreadsheet_library import AccountManager
 from ui.flow_layout import FlowLayout
+from ui.ui_utils import plain_rich_text
 
 logger = logging.getLogger("sheets_toolkit.ui.mini_library")
 
@@ -397,12 +398,12 @@ class MiniLibraryWindow(QWidget):
 
             item = QListWidgetItem(display)
             item.setData(Qt.UserRole, e)  # 存储完整条目
-            item.setToolTip(
+            item.setToolTip(plain_rich_text(
                 f"名称: {e.get('name', '')}\n"
                 f"分组: {group_name}\n"
                 f"备注: {e.get('notes', '')}\n"
                 f"链接: {e.get('link', '')}"
-            )
+            ))
             self.list_widget.addItem(item)
 
         self._count_label.setText(f"{len(entries)} 条")

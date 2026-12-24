@@ -6,7 +6,7 @@ AppPublisher=KeepSmile88
 AppSupportURL=https://github.com/KeepSmile88/sheets_toolkit
 
 ; 默认安装位置和压缩属性
-DefaultDirName=C:\software\SheetsToolkit
+DefaultDirName={autopf}\SheetsToolkit
 DefaultGroupName=SheetsToolkit
 OutputDir=dist
 OutputBaseFilename=SheetsToolkit-Windows-Setup

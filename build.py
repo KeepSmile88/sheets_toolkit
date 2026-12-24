@@ -1,6 +1,6 @@
 # OpenTimeLog 跨平台构建脚本
 # 支持 Windows, macOS, Linux
-# 依赖: pip install pyinstaller
+# 依赖: pip install -r requirements.txt -r requirements-build.txt
 
 import os
 import sys
@@ -41,7 +41,6 @@ def build():
             '--windowed',  # 不显示控制台
             '--icon=resources/main.ico',
             '--add-data=resources;resources',
-            '--add-data=config.json;.',
             'main.py'
         ]
         
@@ -52,7 +51,6 @@ def build():
             '--windowed',
             '--icon=resources/main.png',  # macOS 使用 png 或 icns
             '--add-data=resources:resources',
-            '--add-data=config.json:.',
             'main.py'
         ]
         
@@ -63,7 +61,6 @@ def build():
             '--windowed',
             '--icon=resources/main.png',
             '--add-data=resources:resources',
-            '--add-data=config.json:.',
             'main.py'
         ]
         

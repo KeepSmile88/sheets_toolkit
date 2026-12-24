@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QColor
+from ui.ui_utils import plain_rich_text
 
 logger = logging.getLogger("sheets_toolkit.ui.drive_folder_widget")
 
@@ -794,7 +795,7 @@ class DriveFolderWidget(QWidget):
             perms = f.get("permissions", [])
             perm_text = format_permissions_summary(perms)
             perm_item = QTableWidgetItem(perm_text)
-            perm_item.setToolTip(perm_text)
+            perm_item.setToolTip(plain_rich_text(perm_text))
             self.table.setItem(row, 4, perm_item)
 
             # 修改日期

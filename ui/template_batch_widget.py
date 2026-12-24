@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 from ui.clearable_text_edit import ClearableTextEdit
 from PySide6.QtCore import QThread, Signal, Qt
 from PySide6.QtGui import QColor
+from ui.ui_utils import plain_rich_text
 
 logger = logging.getLogger("sheets_toolkit.ui.template_batch")
 
@@ -503,7 +504,7 @@ class TemplateBatchWidget(QWidget):
         # 确认
         reply = QMessageBox.question(
             self, "确认批量复制",
-            f"将工作表 「{sheet_name}」 复制到 {len(targets)} 个目标表格中。\n是否继续？",
+            plain_rich_text(f"将工作表 「{sheet_name}」 复制到 {len(targets)} 个目标表格中。\n是否继续？"),
             QMessageBox.Yes | QMessageBox.No
         )
         if reply != QMessageBox.Yes:

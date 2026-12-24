@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 from ui.clearable_text_edit import ClearableTextEdit
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QColor, QAction
+from ui.ui_utils import plain_rich_text
 
 logger = logging.getLogger("sheets_toolkit.ui.table_utils")
 
@@ -2596,7 +2597,7 @@ class BatchSheetReaderPanel(QWidget):
 
         # 表格链接（截断显示，tooltip显示完整）
         link_item = QTableWidgetItem(raw_link)
-        link_item.setToolTip(raw_link)
+        link_item.setToolTip(plain_rich_text(raw_link))
         self.result_table.setItem(row, 0, link_item)
 
         # Spreadsheet ID
@@ -2606,12 +2607,12 @@ class BatchSheetReaderPanel(QWidget):
 
         # 表格标题
         title_item = QTableWidgetItem(title)
-        title_item.setToolTip(title)
+        title_item.setToolTip(plain_rich_text(title))
         self.result_table.setItem(row, 2, title_item)
 
         # Sheet 名称
         sheet_item = QTableWidgetItem(sheet_name)
-        sheet_item.setToolTip(sheet_name)
+        sheet_item.setToolTip(plain_rich_text(sheet_name))
         self.result_table.setItem(row, 3, sheet_item)
 
     def _update_stats(self):

@@ -1235,7 +1235,9 @@ class UrlToImageWorker(QThread):
                     if val_str.startswith('http') and img_ext_pattern.search(val_str):
                         # 如果它目前还不是公式，我们才转换它
                         if not val_str.startswith('='):
-                            formula = f'=IMAGE("{val_str}")'
+                            # 双引号按公式语法转义，防止单元格内容逃逸字符串并注入公式
+                            safe_url = val_str.replace('"', '""')
+                            formula = f'=IMAGE("{safe_url}")'
                             
                             updates.append({
                                 'row': r_idx,
@@ -1500,7 +1502,7 @@ class QuickFormatPanel(QWidget):
             from services.command.batch_update_command import BatchUpdateFormatCommand
             cmd = BatchUpdateFormatCommand(self.controller.service, range_str, format_dict)
             self.controller.run_command(cmd)
-            self.status.setText(f"✅ 格式已应用至 {range_str}！可点击撤销还原。")
+            self.status.setText(f"🚀 已提交格式化任务: {range_str}，结果见日志。")
         except Exception as e:
             self.status.setText(f"❌ 应用格式出错: {e}")
             logger.error(f"快捷格式化失败: {e}", exc_info=True)

@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # 锁定文件由 uv pip compile --universal 生成，必须使用 uv 类型，
+  # 否则更新时可能丢失 Windows/macOS 的平台条件
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      python-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

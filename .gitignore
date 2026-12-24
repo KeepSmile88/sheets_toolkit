@@ -9,6 +9,7 @@ build/
 *.egg
 *.txt
 !requirements.txt
+!requirements-build.txt
 *.md
 
 ui/__pycache__/
@@ -20,6 +21,9 @@ core/__pycache__/
 token.pickle
 token.json
 credentials.json
+.env
+.env.*
+!.env.example
 
 *.enc
 *.sheet_lib_key
@@ -44,3 +48,4 @@ logs/
 Thumbs.db
 *.db
 !README.md
+!SECURITY_AUDIT.md

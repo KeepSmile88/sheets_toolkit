@@ -1,4 +1,5 @@
 # 单元格值监控面板 — 支持多组监控任务，定时获取值并递进式报警
+import html
 import json
 import logging
 import os
@@ -617,8 +618,8 @@ class CellMonitorWidget(QWidget):
 
         msg_lines = [
             f"<b>{alert['desc']}</b>", "",
-            f"📍 监控目标: <code>{task.target_str}</code>",
-            f"📊 当前值: <code>{value if value else '(空)'}</code>",
+            f"📍 监控目标: <code>{html.escape(str(task.target_str))}</code>",
+            f"📊 当前值: <code>{html.escape(str(value)) if value else '(空)'}</code>",
             f"🔢 连续未变化次数: <b>{task.no_change_count}</b>",
             f"🕐 检查时间: {timestamp}",
         ]
@@ -629,7 +630,7 @@ class CellMonitorWidget(QWidget):
             for rec in task.history:
                 flag = "✅" if rec["changed"] else "❌"
                 msg_lines.append(
-                    f"  • {rec['time']}  值: {rec['value'] or '(空)'}  {flag}"
+                    f"  • {rec['time']}  值: {html.escape(str(rec['value'] or '(空)'))}  {flag}"
                 )
 
         msg = "<br>".join(msg_lines)

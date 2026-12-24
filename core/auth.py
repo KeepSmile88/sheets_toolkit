@@ -19,6 +19,15 @@ SCOPES = [
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _write_token_file(path, content):
+    """写入 OAuth 令牌，并在 POSIX 系统上限制为仅当前用户可读写（Windows 依赖目录 ACL）"""
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as f:
+        f.write(content)
+    if os.name == 'posix':
+        os.chmod(path, 0o600)  # 收紧旧版本已创建文件的权限
+
+
 class AuthManager:
     """
     Google API 认证管理器（单例模式）。
@@ -81,8 +90,7 @@ class AuthManager:
             elif creds and creds.expired and creds.refresh_token:
                 # token 过期但可刷新
                 creds.refresh(Request())
-                with open(self._token_path, 'w') as token:
-                    token.write(creds.to_json())
+                _write_token_file(self._token_path, creds.to_json())
                 self._creds = creds
                 self._build_services(creds)
                 logger.info("已刷新过期 token 并恢复登录状态")
@@ -195,8 +203,7 @@ class AuthManager:
                     creds = flow.run_local_server(port=0)
 
                 # 保存凭据
-                with open(self._token_path, 'w') as token:
-                    token.write(creds.to_json())
+                _write_token_file(self._token_path, creds.to_json())
                 logger.info("凭据已保存")
 
             self._creds = creds

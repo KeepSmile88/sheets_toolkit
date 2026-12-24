@@ -1,5 +1,6 @@
 import sqlite3
 import hashlib
+import hmac
 import os
 import base64
 
@@ -7,11 +8,14 @@ import base64
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "sheets.db")
 
+# PBKDF2 迭代次数（仅用于新哈希；旧哈希按其自身记录的次数校验）
+PBKDF2_ITERATIONS = 600000
+
 def _hash_password(password: str) -> str:
     """使用 PBKDF2-HMAC-SHA256 对密码进行哈希加密"""
     salt = os.urandom(16)
-    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)
-    return "pbkdf2:sha256:100000$" + salt.hex() + "$" + pwdhash.hex()
+    pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, PBKDF2_ITERATIONS)
+    return f"pbkdf2:sha256:{PBKDF2_ITERATIONS}$" + salt.hex() + "$" + pwdhash.hex()
 
 def init_db():
     """初始化数据库并设置默认管理员密码（如果不存在）"""
@@ -74,10 +78,11 @@ def verify_password(username: str, password: str) -> bool:
         if stored_hash.startswith("pbkdf2:sha256:"):
             try:
                 parts = stored_hash.split("$")
+                iterations = int(parts[0].rsplit(":", 1)[1])
                 salt = bytes.fromhex(parts[1])
                 hash_val = parts[2]
-                pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000)
-                return pwdhash.hex() == hash_val
+                pwdhash = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, iterations)
+                return hmac.compare_digest(pwdhash.hex(), hash_val)
             except Exception:
                 return False
         return False

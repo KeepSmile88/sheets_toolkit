@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QMenu, QApplication
 )
 from ui.clearable_text_edit import ClearableTextEdit
+from ui.ui_utils import plain_rich_text
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QAction
 
@@ -387,7 +388,7 @@ class DashboardWidget(QWidget):
             sheet_link = s.get("link", "")
             if sheet_link:
                 open_btn = QPushButton("🔗 打开")
-                open_btn.setToolTip(f"在浏览器中打开: {s['name']}")
+                open_btn.setToolTip(plain_rich_text(f"在浏览器中打开: {s['name']}"))
                 # 使用闭包捕获 sheet_link
                 open_btn.clicked.connect(
                     lambda checked, url=sheet_link: webbrowser.open(url)
